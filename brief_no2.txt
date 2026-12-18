@@ -1,0 +1,273 @@
+# Project Brief: Organic Cellular Pattern Generator - CellGen
+
+## 1. Overall objective
+
+Build a procedural 2D geometry generator for creating organic patterns.
+
+The generator should produce coherent structures inspired by biological tissue, coral and natural growth processes.
+
+The application should eventually provide:
+- Three fundamentally different generation modes.
+- Extensive but logically organized parameters.
+- reproducible random seeds.
+- Live visual preview.
+- High-quality SVG export.
+- Save/load configurations.
+
+The geometry engine must remain independent of the web interface.
+
+---
+
+## 2. Three primary generation modes
+
+### MODE 1 — Cellular Generation
+
+**Concept:** Establish a network of enclosed cells, then optionally develop the shapes of individual cells within that network.
+
+The network defines the underlying structure:
+- Cell count and size distribution.
+- Cell density and spacing.
+- Clustering.
+- Neighbour relationships.
+- Network topology.
+- Seed distribution.
+
+The individual cells can then optionally receive a separately defined internal shape or morphology.
+
+Two approaches should be supported:
+
+**A. Fixed network**
+- Establish the cell boundaries first.
+- Develop a different shape inside each cell.
+- The original shared boundaries remain unchanged.
+- Cell interiors can vary in roundness, elongation, orientation, asymmetry, lobes and other shape characteristics.
+
+**B. Boundary-aware morphology**
+- Develop cell shapes while respecting their shared boundaries.
+- Optionally allow coherent deformation of shared boundaries.
+- Maintain enclosure and avoid gaps or overlaps.
+
+#### Generation mechanisms
+
+Provide three selectable mechanisms:
+1. Voronoi-based generation.
+2. Random packing.
+3. Cluster growth.
+
+These must eventually be genuinely distinct generation strategies, not simply different names for different seed distributions.
+
+Random packing should support variable cell sizes, collision avoidance, spacing and density.
+
+Voronoi should support seed distribution, relaxation, weighting, size variation and shared-boundary deformation.
+
+Cluster growth should support growth seeds, aggregation, clustering and optional branching, producing enclosed cell structures where feasible.
+
+**Clustering is an independent option within Cellular Generation**, not a separate primary mode or aesthetic.
+
+### MODE 2 — Turing
+
+**Concept:** Generate organic patterns through iterative development rather than defining all cells or boundaries at the beginning.
+
+The pattern evolves over successive computational steps.
+
+Desired visual characteristics:
+- Rounded, irregular structures.
+- Interconnected channels.
+- Organic cellular arrangements.
+- Reticulate networks.
+- Labyrinthine structures.
+- Variable feature size and density.
+
+A full reaction-diffusion simulation is not mandatory in the initial implementation.
+
+However, the architecture should allow iterative field-based methods and potentially genuine reaction-diffusion algorithms in a later version.
+
+The user should be able to control:
+- Iteration count.
+- Pattern scale.
+- Growth or evolution rate.
+- Feature density.
+- Irregularity.
+- Smoothing.
+- Connectivity.
+- Thresholding.
+- Spatial variation.
+
+### MODE 3 — Corral
+
+**Concept:** A 
+
+
+The primary geometry consists of lines and boundaries that grow, extend, bend and branch through successive iterations.
+
+Unlike Cellular Generation, this mode does not begin by defining all the cells.
+
+Instead, boundaries develop according to growth rules and spatial constraints. Enclosed cells may emerge as a consequence of the growth process.
+
+The system should support two possible outcomes:
+- Closed cellular structures.
+- Open branching networks.
+
+#### Main growth parameters
+
+**Growth pressure**
+- Encourages boundaries to extend.
+- Controls overall growth intensity.
+
+**Curvature penalty**
+- Discourages excessive small-scale wiggles.
+- Controls how smooth or irregular the growing boundaries become.
+
+**Collision avoidance**
+- Prevents lines from intersecting themselves or other boundaries.
+
+**Spacing pressure**
+- Controls minimum distances between neighbouring boundaries.
+- Prevents excessive crowding.
+
+**Branching preference**
+- Controls the likelihood and frequency of branching.
+- Allows growth to split at selected points.
+
+**Attraction / repulsion**
+- Controls how boundaries respond to nearby lines, points or spatial influences.
+- Can encourage convergence, separation or directional development.
+
+Additional useful parameters:
+- Growth step size.
+- Growth iterations.
+- Initial seed count and distribution.
+- Directional bias.
+- Branch angle.
+- Growth randomness.
+- Boundary thickness.
+- Minimum and maximum segment length.
+
+#### Growth optimization concept
+
+The objective is to create complex organic structures by balancing growth against constraints.
+
+Increasing total boundary length alone would lead to excessive, uncontrolled wiggles.
+
+Growth therefore needs to be balanced by curvature regularization, collision avoidance, spacing and other spatial forces.
+
+This should be treated as a controllable procedural growth system, not simply a line-drawing algorithm.
+
+#### Initial aesthetic preset
+
+**Labyrinthine** should be a primary preset for Corral.
+
+It should aim to create winding, interconnected, organic channels and boundaries resembling the labyrinthine example in the reference image.
+
+---
+
+## 3. Future algorithm placeholders
+
+Keep these concepts documented for future Mode 4 and Mode 5, potentially as derivatives of the Corral mode. Do not implement them prematurely.
+
+### Diffusion-limited aggregation (DLA)
+A growth process in which moving particles attach to an existing structure, producing branching and fractal-like formations.
+
+Potential applications:
+- Coral-like structures.
+- Dendritic growth.
+- Fractal networks.
+
+### Laplacian growth
+A boundary-growth process governed by a surrounding field, potentially producing branching and fingering structures.
+
+Potential applications:
+- Branching interfaces.
+- Organic growth fronts.
+- Complex surface development.
+
+Both should remain visible as planned research and development options.
+
+---
+
+## 4. 
+
+---
+
+## 5. Live preview and interaction
+
+The web application should support three preview behaviours:
+
+- **Live:** Update the image whenever parameters change.
+- **Hybrid:** Show a fast, lower-detail preview during adjustment, then generate a full-quality result.
+- **Manual:** Update only when the user presses Generate.
+
+Hybrid should be the default.
+
+Performance considerations:
+- Reduced geometry complexity during preview.
+- Full detail for final SVG generation.
+- Cache identical configurations.
+- Avoid unnecessary regeneration.
+- Keep the preview responsive while adjusting sliders.
+
+The user should be able to explore parameters visually without repeatedly pressing Generate.
+
+---
+
+## 6. Geometry and output requirements
+
+All modes should eventually produce a common geometry representation suitable for SVG rendering.
+
+Requirements:
+- Valid, closed geometry where the selected mode produces cells.
+- Shared boundaries remain consistent.
+- Avoid unintended intersections, gaps and overlaps.
+- Maintain canvas clipping.
+- Preserve connectivity and topology where feasible.
+- Support reproducible results.
+- Handle failed growth or geometry operations gracefully.
+
+SVG is the only required export format.
+
+Support:
+- Adjustable canvas dimensions and margins.
+- Configurable stroke and fill.
+- Transparent or solid backgrounds.
+- Adjustable coordinate precision.
+- Clean SVG paths.
+- Logical grouping where practical.
+
+---
+
+## 7. Architecture
+
+Keep generation, geometry processing, appearance and rendering separate.
+
+Suggested modules:
+
+- Configuration and validation.
+- Cellular generation engines.
+- Turing/iterative generation engine.
+- Corral/boundary growth engine.
+- Unified geometry representation.
+- Cell morphology.
+- Boundary deformation and processing.
+- Geometry validation.
+- SVG rendering and export.
+
+The web interface should only configure the engine, request generation, display the result and provide export.
+
+---
+
+## 8. Development priorities
+
+Recommended implementation sequence:
+
+1. Establish the common geometry representation and configuration system.
+2. Develop Cellular Generation, including its three mechanisms and optional cell morphology.
+3. Develop the Turing generation engine.
+4. Develop the Corral growth engine and its force/constraint parameters.
+5. Implement the six aesthetic families as presets.
+6. Validate geometry and SVG output.
+7. Integrate the modes and parameters into the web application.
+8. Implement hybrid live preview.
+9. Add JSON configuration saving and loading.
+10. Refine performance and usability.
+
+**Core design principle:** Cellular Generation, Turing and Corral are three different ways of creating geometry. Aesthetic presets describe the appearance of the resulting geometry. They should not be confused with the underlying generation algorithms.
